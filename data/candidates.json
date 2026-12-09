@@ -1,5 +1,14 @@
 [
  {
+  "id": "google/gemini-nano-banana-3",
+  "name": "Google: Nano Banana 3",
+  "created": "2026-12-08",
+  "hosts": "Vertex",
+  "price_in": 1.5,
+  "price_out": 7.5,
+  "discount": 0.0
+ },
+ {
   "id": "mistralai/pixtral-large-2502",
   "name": "Mistral: Pixtral Large 2502",
   "created": "2026-11-20",
