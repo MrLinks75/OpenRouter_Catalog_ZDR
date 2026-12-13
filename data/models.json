@@ -188,13 +188,13 @@
    "model": "GLM-5.3",
    "hosts": "Bedrock · Inceptron · Mistral",
    "price_in": 0.8,
-   "price_out": 2.47,
+   "price_out": 2.535,
    "intel": 32,
    "coding_agent": 48.9,
    "swe": null,
    "mmmu": null,
    "speed": 86,
-   "budget": "V",
+   "budget": "O",
    "usage": "O",
    "note": "Codage agent open-weights",
    "openrouter_ids": [
@@ -443,7 +443,7 @@
   }
  ],
  "sources": "OpenRouter, pages hébergeurs Bedrock, Azure, Vertex, Inceptron et Mistral (09/11/2026) · Artificial Analysis, classement des modèles (09/11/2026) · AA Coding Agent Index via BenchLM (06/11/2026) · MMMU-Pro AA via LLM Learner · SWE-bench : Anthropic, Mistral, Z.ai, DeepSeek, Vals.ai. Prix en USD.",
- "prices_checked": "2026-12-11",
+ "prices_checked": "2026-12-13",
  "scores_checked": "2026-11-09",
  "providers": {
   "amazon-bedrock": "Bedrock",
