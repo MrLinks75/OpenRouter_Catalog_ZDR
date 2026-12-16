@@ -27,19 +27,20 @@ def get(url):
     key = os.environ.get("OPENROUTER_API_KEY")
     if key:
         req.add_header("Authorization", f"Bearer {key}")
-    for attempt in range(3):
+    for attempt in range(4):
         try:
-            with urllib.request.urlopen(req, timeout=30) as r:
+            with urllib.request.urlopen(req, timeout=90) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
-            if attempt == 2:
+            if attempt == 3:
                 raise
-        except urllib.error.URLError:
-            if attempt == 2:
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError, ValueError):
+            # délai dépassé, connexion coupée, réponse tronquée : on réessaie
+            if attempt == 3:
                 raise
-        time.sleep(2 * (attempt + 1))
+        time.sleep(5 * (attempt + 1))
 
 
 def budget(price_out):
@@ -89,7 +90,11 @@ def main():
     providers = d["providers"]
     changes = []
     for m in d["models"]:
-        offer = summarize([o for mid in m.get("openrouter_ids", []) for o in offers_for(mid, providers)], providers)
+        try:
+            offer = summarize([o for mid in m.get("openrouter_ids", []) for o in offers_for(mid, providers)], providers)
+        except Exception as e:  # une erreur réseau sur un modèle ne bloque pas les autres
+            changes.append(f"⚠️ {m['model']} : erreur API ({type(e).__name__}), valeurs conservées")
+            continue
         if not offer:
             changes.append(f"⚠️ {m['model']} : aucun endpoint chez les 5 hébergeurs (valeurs conservées)")
             continue
@@ -103,28 +108,37 @@ def main():
     known = {i for m in d["models"] for i in m.get("openrouter_ids", [])}
     cutoff = datetime.now(timezone.utc) - timedelta(days=45)
     candidates = []
-    catalog = get(f"{API}/models") or {"data": []}
-    for mod in catalog["data"]:
+    try:
+        catalog = get(f"{API}/models") or {"data": []}
+    except Exception as e:  # catalogue indisponible : on garde les candidats précédents
+        print(f"⚠️ Catalogue OpenRouter indisponible ({type(e).__name__}) : candidats non mis à jour")
+        catalog = None
+    for mod in (catalog or {"data": []})["data"]:
         mid = mod.get("id", "")
         if not mid.startswith(VENDORS) or mid in known or ":" in mid:
             continue
         created = datetime.fromtimestamp(mod.get("created", 0), timezone.utc)
         if created < cutoff:
             continue
-        offer = summarize(offers_for(mid, providers), providers)
+        try:
+            offer = summarize(offers_for(mid, providers), providers)
+        except Exception:
+            continue
         if offer:
             candidates.append({"id": mid, "name": mod.get("name"), "created": created.date().isoformat(), **offer})
 
     if any(not c.startswith("⚠️") for c in changes):
         d["prices_checked"] = date.today().isoformat()
     json.dump(d, open(PATH, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    json.dump(candidates, open(os.path.join(os.path.dirname(PATH), "candidates.json"), "w", encoding="utf-8"),
-              ensure_ascii=False, indent=1)
+    if catalog is not None:
+        json.dump(candidates, open(os.path.join(os.path.dirname(PATH), "candidates.json"), "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=1)
     warnings = [c for c in changes if c.startswith("⚠️")]
     json.dump(warnings, open(os.path.join(os.path.dirname(PATH), "warnings.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     print("\n".join(changes) or "Aucun changement de prix.")
-    print(f"{len(candidates)} modèle(s) candidat(s) dans candidates.json")
+    if catalog is not None:
+        print(f"{len(candidates)} modèle(s) candidat(s) dans candidates.json")
 
 
 if __name__ == "__main__":
