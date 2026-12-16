@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Met à jour hébergeurs, prix et couleur Budget depuis l'API publique OpenRouter.
 
-Ne touche qu'aux champs hosts, price_in, price_out, discount, budget de data/models.json,
+Ne touche qu'aux champs hosts, price_in, price_out, discount, long_ctx, budget de data/models.json,
 écrit dans data/warnings.json les modèles introuvables, et liste dans data/candidates.json les modèles récents des éditeurs suivis
 (à examiner par la tâche hebdomadaire). Pas de clé requise ; OPENROUTER_API_KEY est
 utilisée si présente.
@@ -19,6 +19,7 @@ from datetime import date, datetime, timedelta, timezone
 API = "https://openrouter.ai/api/v1"
 VENDORS = ("anthropic/", "openai/", "google/", "mistralai/", "moonshotai/", "z-ai/", "deepseek/")
 EXCLUDED_TIERS = {"flex", "priority", "batch"}
+AGENT_CONTEXT = 200_000  # au-delà de ce seuil, un palier de prix « long contexte » ne compte pas dans le Budget
 PATH = sys.argv[1] if len(sys.argv) > 1 else "data/models.json"
 
 
@@ -72,7 +73,13 @@ def offers_for(model_id, providers):
             continue
         if pin <= 0 and pout <= 0:
             continue
-        offers.append((pin, pout, prefix, float(p.get("discount") or 0)))
+        tiers = []  # paliers de prix selon la taille du prompt (ex. Haiku 5.5 : x5 dès 100k tokens)
+        for ov in p.get("overrides") or []:
+            try:
+                tiers.append((int(ov["min_prompt_tokens"]), float(ov["prompt"]) * 1e6, float(ov["completion"]) * 1e6))
+            except (KeyError, TypeError, ValueError):
+                continue
+        offers.append((pin, pout, prefix, float(p.get("discount") or 0), sorted(tiers)))
     return offers
 
 
@@ -80,9 +87,13 @@ def summarize(offers, providers):
     if not offers:
         return None
     hosts = sorted({o[2] for o in offers}, key=list(providers).index)
-    pin, pout, _, disc = min(offers, key=lambda o: (3 * o[0] + o[1]) / 4)
+    pin, pout, _, disc, tiers = min(offers, key=lambda o: (3 * o[0] + o[1]) / 4)
+    long_ctx = None
+    if tiers:
+        frm, tin, tout = tiers[0]
+        long_ctx = {"from": frm, "price_in": round(tin, 4), "price_out": round(tout, 4)}
     return {"hosts": " · ".join(providers[h] for h in hosts),
-            "price_in": round(pin, 4), "price_out": round(pout, 4), "discount": disc}
+            "price_in": round(pin, 4), "price_out": round(pout, 4), "discount": disc, "long_ctx": long_ctx}
 
 
 def main():
@@ -98,7 +109,9 @@ def main():
         if not offer:
             changes.append(f"⚠️ {m['model']} : aucun endpoint chez les 5 hébergeurs (valeurs conservées)")
             continue
-        new_budget = budget(offer["price_out"])
+        lc = offer.get("long_ctx")
+        # Budget : au palier haut si celui-ci démarre sous 200k tokens (taille courante d'une session d'agent de code)
+        new_budget = budget(lc["price_out"] if lc and lc["from"] <= AGENT_CONTEXT else offer["price_out"])
         for k, v in list(offer.items()) + [("budget", new_budget)]:
             if m.get(k) != v:
                 changes.append(f"{m['model']} : {k} {m.get(k)} → {v}")

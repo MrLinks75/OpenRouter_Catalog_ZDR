@@ -9,7 +9,7 @@ Page publiée : https://mrlinks75.github.io/OpenRouter_Catalog_ZDR/
 - Prix entrée / sortie par million de tokens, chez le moins cher des cinq hébergeurs (tarif standard)
 - Benchmarks : intelligence générale (Artificial Analysis Intelligence Index), codage avancé (AA Coding Agent Index), codage standard (SWE-bench), multimodal (MMMU-Pro), vitesse
 - Deux pastilles par modèle :
-  - **Budget** (prix de sortie) : vert ≤ 2,50 $, orange ≤ 8 $, rouge au-delà
+  - **Budget** (prix de sortie) : vert ≤ 2,50 $, orange ≤ 8 $, rouge au-delà. Si le modèle a un palier « long contexte » qui démarre sous 200k tokens (ex. Haiku 5.5 : ×5 dès 100k), c'est le prix de ce palier qui compte ; il est affiché sous le prix.
   - **Utilisation** : vert = tous les jours, orange = cas d'usage précis, rouge = à éviter / dernier recours
 
 ## Mise à jour

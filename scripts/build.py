@@ -18,7 +18,7 @@ USE_S = {"V": "Quotidien", "O": "Cas précis", "R": "Dernier recours"}
 EU = [(m["vendor"], m["model"], m["hosts"], m["price_in"], m["price_out"], m["intel"], m["coding_agent"],
        None if m["swe"] is None else (m["swe"]["value"], m["swe"]["kind"]),
        None if m["mmmu"] is None else (m["mmmu"]["value"], m["mmmu"]["kind"]),
-       m["speed"], m["budget"], m["usage"], m["note"], m.get("discount") or 0) for m in DATA["models"]]
+       m["speed"], m["budget"], m["usage"], m["note"], m.get("discount") or 0, m.get("long_ctx")) for m in DATA["models"]]
 W, H = 1600, 1320 + 82 * len(DATA["models"])
 EU.sort(key=lambda r: ((3*r[3]+r[4])/4, r[3]))
 from datetime import date as _d
@@ -71,16 +71,19 @@ def header_row():
     return f'<div style="display: grid; grid-template-columns: {cols}; column-gap: {GAP}px; padding: 12px 20px; border-bottom: 2px solid {INK}; align-items: end">{cells}</div>'
 
 def row(r, dim=False):
-    v, m, host, pin, pout, intel, cadv, cstd, mm, spd, b, u, note, disc = r
+    v, m, host, pin, pout, intel, cadv, cstd, mm, spd, b, u, note, disc, lc = r
     spd_s = f'<span style="font-size: 15px; font-weight: 600; color: {INK}">{spd}</span>' if spd else '<span style="font-size: 13px; color: #6B7280">n.d.</span>'
-    def pr(x):
+    def pr(x, tier_price=None):
         badge = f'<span style="display: block; font-size: 11px; font-weight: 600; color: #7C2D12">promo -{round(disc*100)} %</span>' if disc else ''
+        if lc and tier_price is not None:
+            k = f'{lc["from"] // 1000}k' if lc["from"] % 1000 == 0 else f'{lc["from"]:,}'.replace(",", " ")
+            badge += f'<span style="display: block; font-size: 11px; font-weight: 700; color: #9A3412; white-space: nowrap">{fp(tier_price)} $ dès {k}</span>'
         return f'<span style="font-size: 17px; font-weight: 700; color: {INK}">{fp(x)} $</span>{badge}'
     return (f'<div style="display: grid; grid-template-columns: {cols}; column-gap: {GAP}px; padding: 14px 20px; border-bottom: 1px solid {LINE}; align-items: center; background: #FFFFFF">'
             f'<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 600; color: {MUTED}; text-transform: uppercase; letter-spacing: 0.05em">{esc(v)}</span><span style="font-family: Space Grotesk, sans-serif; font-size: 19px; font-weight: 700; color: {INK}">{esc(m)}</span></div>'
             f'<div style="font-size: 13px; color: #374151; line-height: 1.3">{esc(host)}</div>'
-            f'<div>{pr(pin)}</div>'
-            f'<div>{pr(pout)}</div>'
+            f'<div>{pr(pin, lc and lc["price_in"])}</div>'
+            f'<div>{pr(pout, lc and lc["price_out"])}</div>'
             f'<div>{bar(intel, 70)}</div>'
             f'<div>{bar(cadv, 70)}</div>'
             f'<div>{tagval(cstd)}</div>'

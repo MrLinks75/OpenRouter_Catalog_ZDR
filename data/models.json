@@ -1,5 +1,5 @@
 {
- "_schema": "Prix en USD/M tokens (catalogue OpenRouter, moins cher des 5 hébergeurs, tarif standard). intel = AA Intelligence Index (effort max). coding_agent = AA Coding Agent Index (meilleur couple agent+modèle). swe.kind: P=SWE-bench Pro, V=Verified. mmmu.kind: ''=AA sans outils, '°'=effort normal. budget (V/O/R) = prix de sortie: V<=2.50, O<=8, R>8. usage (V/O/R) = jugement scores/prix. null = n.d. openrouter_ids = slugs OpenRouter (le premier qui répond est utilisé). hosts/price_in/price_out/discount/budget sont mis à jour chaque jour par scripts/refresh_prices.py ; le reste par la tâche hebdomadaire.",
+ "_schema": "Prix en USD/M tokens (catalogue OpenRouter, moins cher des 5 hébergeurs, tarif standard). intel = AA Intelligence Index (effort max). coding_agent = AA Coding Agent Index (meilleur couple agent+modèle). swe.kind: P=SWE-bench Pro, V=Verified. mmmu.kind: ''=AA sans outils, '°'=effort normal. budget (V/O/R) = prix de sortie: V<=2.50, O<=8, R>8, au palier long contexte (long_ctx) si celui-ci démarre à 200k tokens ou moins. long_ctx = {from: seuil en tokens de prompt, price_in, price_out} ou null (champ OpenRouter pricing.overrides). Un modèle à palier bas (≤ 200k) ne peut pas être V en usage si son palier haut le rend plus cher que les alternatives : les sessions d'agent de code dépassent vite 100k tokens. usage (V/O/R) = jugement scores/prix. null = n.d. openrouter_ids = slugs OpenRouter (le premier qui répond est utilisé). hosts/price_in/price_out/discount/budget sont mis à jour chaque jour par scripts/refresh_prices.py ; le reste par la tâche hebdomadaire.",
  "date_label": "14 décembre 2026",
  "models": [
   {
@@ -17,12 +17,17 @@
    "mmmu": null,
    "speed": 235,
    "budget": "V",
-   "usage": "V",
-   "note": "Meilleure intelligence des petits prix",
+   "usage": "O",
+   "note": "×5 dès 100k tokens de contexte",
    "openrouter_ids": [
     "anthropic/claude-haiku-5.5"
    ],
-   "discount": 0
+   "discount": 0,
+   "long_ctx": {
+    "from": 100000,
+    "price_in": 0.5,
+    "price_out": 2.5
+   }
   },
   {
    "vendor": "OpenAI",
@@ -41,7 +46,8 @@
    "openrouter_ids": [
     "openai/gpt-6-luna"
    ],
-   "discount": 0
+   "discount": 0,
+   "long_ctx": null
   },
   {
    "vendor": "Z.ai",
@@ -63,7 +69,8 @@
    "openrouter_ids": [
     "z-ai/glm-5.3-flash"
    ],
-   "discount": 0
+   "discount": 0,
+   "long_ctx": null
   },
   {
    "vendor": "DeepSeek",
@@ -86,7 +93,8 @@
     "deepseek/deepseek-v4.1-flash",
     "deepseek/deepseek-v4.1-flash-1017"
    ],
-   "discount": 0.0
+   "discount": 0.0,
+   "long_ctx": null
   },
   {
    "vendor": "Google",
@@ -105,7 +113,8 @@
    "openrouter_ids": [
     "google/gemini-3.5-flash-lite"
    ],
-   "discount": 0
+   "discount": 0,
+   "long_ctx": null
   },
   {
    "vendor": "Mistral",
@@ -124,7 +133,8 @@
    "openrouter_ids": [
     "mistralai/mistral-large-4-0"
    ],
-   "discount": 0
+   "discount": 0,
+   "long_ctx": null
   },
   {
    "vendor": "Moonshot",
@@ -143,7 +153,8 @@
    "openrouter_ids": [
     "moonshotai/kimi-k2.7-code"
    ],
-   "discount": 0
+   "discount": 0,
+   "long_ctx": null
   },
   {
    "vendor": "Google",
@@ -165,7 +176,8 @@
    "openrouter_ids": [
     "google/gemini-3.8-flash"
    ],
-   "discount": 0.5
+   "discount": 0.5,
+   "long_ctx": null
   },
   {
    "vendor": "OpenAI",
@@ -187,7 +199,8 @@
    "openrouter_ids": [
     "openai/gpt-6.1-terra"
    ],
-   "discount": 0
+   "discount": 0,
+   "long_ctx": null
   },
   {
    "vendor": "DeepSeek",
@@ -209,7 +222,8 @@
    "openrouter_ids": [
     "deepseek/deepseek-v4-pro"
    ],
-   "discount": 0
+   "discount": 0,
+   "long_ctx": null
   },
   {
    "vendor": "Mistral",
@@ -231,7 +245,8 @@
    "openrouter_ids": [
     "mistralai/mistral-medium-3-5"
    ],
-   "discount": 0
+   "discount": 0,
+   "long_ctx": null
   },
   {
    "vendor": "Anthropic",
@@ -253,7 +268,8 @@
    "openrouter_ids": [
     "anthropic/claude-sonnet-5.5"
    ],
-   "discount": 0
+   "discount": 0,
+   "long_ctx": null
   },
   {
    "vendor": "Google",
@@ -272,7 +288,8 @@
    "openrouter_ids": [
     "google/gemini-4-argon"
    ],
-   "discount": 0.0
+   "discount": 0.0,
+   "long_ctx": null
   },
   {
    "vendor": "Moonshot",
@@ -297,7 +314,8 @@
    "openrouter_ids": [
     "moonshotai/kimi-k3"
    ],
-   "discount": 0
+   "discount": 0,
+   "long_ctx": null
   },
   {
    "vendor": "Anthropic",
@@ -322,7 +340,8 @@
    "openrouter_ids": [
     "anthropic/claude-opus-5.5"
    ],
-   "discount": 0
+   "discount": 0,
+   "long_ctx": null
   },
   {
    "vendor": "Anthropic",
@@ -341,7 +360,8 @@
    "openrouter_ids": [
     "anthropic/claude-fable-5.2"
    ],
-   "discount": 0.0
+   "discount": 0.0,
+   "long_ctx": null
   },
   {
    "vendor": "OpenAI",
@@ -363,7 +383,8 @@
    "openrouter_ids": [
     "openai/gpt-6.3-astra"
    ],
-   "discount": 0.0
+   "discount": 0.0,
+   "long_ctx": null
   },
   {
    "vendor": "OpenAI",
@@ -382,7 +403,8 @@
    "openrouter_ids": [
     "openai/gpt-6.2-sol"
    ],
-   "discount": 0.0
+   "discount": 0.0,
+   "long_ctx": null
   },
   {
    "vendor": "Google",
@@ -401,7 +423,8 @@
    "openrouter_ids": [
     "google/gemini-4-neon"
    ],
-   "discount": 0.0
+   "discount": 0.0,
+   "long_ctx": null
   },
   {
    "vendor": "Google",
@@ -420,7 +443,8 @@
    "openrouter_ids": [
     "google/gemini-4-hydrogen"
    ],
-   "discount": 0.0
+   "discount": 0.0,
+   "long_ctx": null
   },
   {
    "vendor": "Z.ai",
@@ -439,21 +463,22 @@
    "openrouter_ids": [
     "z-ai/glm-5.4"
    ],
-   "discount": 0.0
+   "discount": 0.0,
+   "long_ctx": null
   }
  ],
  "recos": [
   {
    "title": "Tous les jours",
    "code": "V",
-   "names": "Haiku 5.5 · Mistral Large 4 · DeepSeek V4.1 Flash",
-   "text": "Haiku 5.5 (0,10 / 0,50 $) a la meilleure intelligence des petits prix (37). Mistral Large 4 (0,70 / 2,10 $), 100 % français, mène le codage agent sous 2,50 $ (40,6). DeepSeek V4.1 Flash et GLM-5.3 Flash suivent à 36,8 ; GLM-5.3 Flash pour le très gros volume."
+   "names": "Mistral Large 4 · DeepSeek V4.1 Flash · GLM-5.3 Flash",
+   "text": "Mistral Large 4 (0,70 / 2,10 $), 100 % français, mène le codage agent sous 2,50 $ (40,6). DeepSeek V4.1 Flash et GLM-5.3 Flash suivent à 36,8 pour bien moins cher, sans palier de prix selon la taille du contexte. Haiku 5.5 reste le plus intelligent des petits prix (37), mais passe à 0,50 / 2,50 $ dès 100k tokens de contexte, vite atteints en session d'agent de code : à réserver aux prompts courts."
   },
   {
    "title": "Cas précis",
    "code": "O",
    "names": "Gemini 4 Neon · Opus 5.5 · Fable 5.2 · Hydrogen",
-   "text": "Gemini 4 Neon est n°1 en codage agent (58,6) pour 3 / 15 $, moins cher qu’Opus 5.5 (58,2), avec la réserve Vertex ci-dessous. Opus 5.5 pour l’archi, les bugs coriaces et les revues. Fable 5.2 a la meilleure intelligence (65) pour 2× le prix d’Opus. Hydrogen (1,50 / 7,50 $) dépasse Terra. Sonnet 5.5 et Sol 6.2 pour les tâches longues, GLM-5.4 en open-weights."
+   "text": "Gemini 4 Neon est n°1 en codage agent (58,6) pour 3 / 15 $, moins cher qu’Opus 5.5 (58,2), avec la réserve Vertex ci-dessous. Opus 5.5 pour l’archi, les bugs coriaces et les revues. Fable 5.2 a la meilleure intelligence (65) pour 2× le prix d’Opus. Hydrogen (1,50 / 7,50 $) dépasse Terra. Sonnet 5.5 et Sol 6.2 pour les tâches longues, GLM-5.4 en open-weights. Haiku 5.5 pour les tâches courtes (moins de 100k tokens de contexte)."
   },
   {
    "title": "À éviter",
@@ -478,6 +503,10 @@
   {
    "title": "Lecture des scores",
    "text": "Intelligence : AA Index, effort max (14/12/2026). Codage avancé : AA Coding Agent Index, couple agent + modèle (13/12/2026). Vitesse : valeurs de novembre, non affichées par AA ce mois-ci (n.d. pour les nouveaux modèles). SWE-bench : éditeurs (P = Pro, V = Verified), sauf Kimi K3 (Vals.ai) ; non comparables entre eux. MMMU-Pro : runs AA sans outils."
+  },
+  {
+   "title": "Paliers de contexte",
+   "text": "Certains modèles changent de tarif selon la taille du prompt. Haiku 5.5 coûte 5× plus cher dès 100 000 tokens de contexte (0,50 / 2,50 $), seuil vite dépassé par un agent de code qui renvoie le dépôt à chaque tour. Le palier est affiché sous le prix et compte dans la couleur Budget s'il démarre sous 200k tokens."
   }
  ],
  "sources": "OpenRouter, pages hébergeurs Bedrock, Azure, Vertex, Inceptron et Mistral (13/12/2026) · Artificial Analysis, classement des modèles et MMMU-Pro (14/12/2026) · AA Coding Agent Index via BenchLM (13/12/2026) · MMMU-Pro AA via LLM Learner · SWE-bench : Anthropic, Mistral, Z.ai, DeepSeek, Vals.ai. Prix en USD.",
