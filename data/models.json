@@ -47,7 +47,11 @@
     "openai/gpt-6-luna"
    ],
    "discount": 0,
-   "long_ctx": null
+   "long_ctx": {
+    "from": 272000,
+    "price_in": 0.2,
+    "price_out": 0.75
+   }
   },
   {
    "vendor": "Z.ai",
@@ -200,7 +204,11 @@
     "openai/gpt-6.1-terra"
    ],
    "discount": 0,
-   "long_ctx": null
+   "long_ctx": {
+    "from": 272000,
+    "price_in": 2.0,
+    "price_out": 7.5
+   }
   },
   {
    "vendor": "DeepSeek",
@@ -384,7 +392,11 @@
     "openai/gpt-6.3-astra"
    ],
    "discount": 0.0,
-   "long_ctx": null
+   "long_ctx": {
+    "from": 272000,
+    "price_in": 16.0,
+    "price_out": 60.0
+   }
   },
   {
    "vendor": "OpenAI",
@@ -404,7 +416,11 @@
     "openai/gpt-6.2-sol"
    ],
    "discount": 0.0,
-   "long_ctx": null
+   "long_ctx": {
+    "from": 272000,
+    "price_in": 4.0,
+    "price_out": 15.0
+   }
   },
   {
    "vendor": "Google",
@@ -510,7 +526,7 @@
   }
  ],
  "sources": "OpenRouter, pages hébergeurs Bedrock, Azure, Vertex, Inceptron et Mistral (13/12/2026) · Artificial Analysis, classement des modèles et MMMU-Pro (14/12/2026) · AA Coding Agent Index via BenchLM (13/12/2026) · MMMU-Pro AA via LLM Learner · SWE-bench : Anthropic, Mistral, Z.ai, DeepSeek, Vals.ai. Prix en USD.",
- "prices_checked": "2026-12-14",
+ "prices_checked": "2026-12-16",
  "scores_checked": "2026-12-14",
  "providers": {
   "amazon-bedrock": "Bedrock",
