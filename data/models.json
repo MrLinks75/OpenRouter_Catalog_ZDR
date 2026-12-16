@@ -80,7 +80,7 @@
    "vendor": "DeepSeek",
    "model": "DeepSeek V4.1 Flash",
    "hosts": "Vertex · Inceptron · Mistral",
-   "price_in": 0.175,
+   "price_in": 0.15,
    "price_out": 0.8,
    "intel": 32,
    "coding_agent": 36.8,
@@ -143,7 +143,7 @@
   {
    "vendor": "Moonshot",
    "model": "Kimi K2.7 Code",
-   "hosts": "Inceptron",
+   "hosts": "Azure · Inceptron",
    "price_in": 0.63,
    "price_out": 3.5,
    "intel": null,
