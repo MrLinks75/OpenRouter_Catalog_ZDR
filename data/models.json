@@ -1,6 +1,6 @@
 {
  "_schema": "Prix en USD/M tokens (catalogue OpenRouter, moins cher des 5 hébergeurs, tarif standard). intel = AA Intelligence Index (effort max). coding_agent = AA Coding Agent Index (meilleur couple agent+modèle). swe.kind: P=SWE-bench Pro, V=Verified. mmmu.kind: ''=AA sans outils, '°'=effort normal. budget (V/O/R) = prix de sortie: V<=2.50, O<=8, R>8. usage (V/O/R) = jugement scores/prix. null = n.d. openrouter_ids = slugs OpenRouter (le premier qui répond est utilisé). hosts/price_in/price_out/discount/budget sont mis à jour chaque jour par scripts/refresh_prices.py ; le reste par la tâche hebdomadaire.",
- "date_label": "9 novembre 2026",
+ "date_label": "14 décembre 2026",
  "models": [
   {
    "vendor": "Anthropic",
@@ -8,8 +8,8 @@
    "hosts": "Bedrock · Azure · Vertex",
    "price_in": 0.1,
    "price_out": 0.5,
-   "intel": 36,
-   "coding_agent": 37.3,
+   "intel": 37,
+   "coding_agent": 29.6,
    "swe": {
     "value": "64,8",
     "kind": "P"
@@ -18,7 +18,7 @@
    "speed": 235,
    "budget": "V",
    "usage": "V",
-   "note": "Le meilleur des petits prix",
+   "note": "Meilleure intelligence des petits prix",
    "openrouter_ids": [
     "anthropic/claude-haiku-5.5"
    ],
@@ -31,13 +31,13 @@
    "price_in": 0.1,
    "price_out": 0.5,
    "intel": 28,
-   "coding_agent": 31.1,
+   "coding_agent": 25.9,
    "swe": null,
    "mmmu": null,
    "speed": 111,
    "budget": "V",
-   "usage": "V",
-   "note": "Tâches simples, même prix que Haiku",
+   "usage": "R",
+   "note": "Battu par Haiku au même prix",
    "openrouter_ids": [
     "openai/gpt-6-luna"
    ],
@@ -50,7 +50,7 @@
    "price_in": 0.13,
    "price_out": 0.5,
    "intel": 28,
-   "coding_agent": null,
+   "coding_agent": 36.8,
    "swe": {
     "value": "79,1",
     "kind": "V"
@@ -71,38 +71,22 @@
    "hosts": "Vertex · Inceptron · Mistral",
    "price_in": 0.175,
    "price_out": 0.8,
-   "intel": 33,
-   "coding_agent": 47.3,
+   "intel": 32,
+   "coding_agent": 36.8,
    "swe": null,
-   "mmmu": null,
+   "mmmu": {
+    "value": "80,6",
+    "kind": ""
+   },
    "speed": 165,
    "budget": "V",
    "usage": "V",
-   "note": "Codage agent proche de GLM-5.3",
+   "note": "Bon codage agent, très bon marché",
    "openrouter_ids": [
     "deepseek/deepseek-v4.1-flash",
     "deepseek/deepseek-v4.1-flash-1017"
    ],
    "discount": 0.0
-  },
-  {
-   "vendor": "Mistral",
-   "model": "Devstral 2 (2512)",
-   "hosts": "Mistral",
-   "price_in": 0.4,
-   "price_out": 2.0,
-   "intel": null,
-   "coding_agent": null,
-   "swe": null,
-   "mmmu": null,
-   "speed": null,
-   "budget": "V",
-   "usage": "R",
-   "note": "Remplacé par Medium 3.5",
-   "openrouter_ids": [
-    "mistralai/devstral-2512"
-   ],
-   "discount": 0
   },
   {
    "vendor": "Google",
@@ -130,13 +114,13 @@
    "price_in": 0.7,
    "price_out": 2.1,
    "intel": 26,
-   "coding_agent": 35.4,
+   "coding_agent": 40.6,
    "swe": null,
    "mmmu": null,
    "speed": null,
    "budget": "V",
-   "usage": "O",
-   "note": "100 % français, battu par Haiku",
+   "usage": "V",
+   "note": "100 % français, n°1 codage agent < 2,50 $",
    "openrouter_ids": [
     "mistralai/mistral-large-4-0"
    ],
@@ -167,8 +151,8 @@
    "hosts": "Vertex",
    "price_in": 0.75,
    "price_out": 3.75,
-   "intel": 31,
-   "coding_agent": 33.3,
+   "intel": null,
+   "coding_agent": null,
    "swe": null,
    "mmmu": {
     "value": "85,6",
@@ -177,30 +161,11 @@
    "speed": 131,
    "budget": "O",
    "usage": "R",
-   "note": "Moins bon que Haiku, plus cher",
+   "note": "Plus classé par AA, préférer Hydrogen",
    "openrouter_ids": [
     "google/gemini-3.8-flash"
    ],
    "discount": 0.5
-  },
-  {
-   "vendor": "Z.ai",
-   "model": "GLM-5.3",
-   "hosts": "Bedrock · Inceptron · Mistral",
-   "price_in": 0.8,
-   "price_out": 2.665,
-   "intel": 32,
-   "coding_agent": 48.9,
-   "swe": null,
-   "mmmu": null,
-   "speed": 86,
-   "budget": "O",
-   "usage": "O",
-   "note": "Codage agent open-weights",
-   "openrouter_ids": [
-    "z-ai/glm-5.3"
-   ],
-   "discount": 0
   },
   {
    "vendor": "OpenAI",
@@ -209,7 +174,7 @@
    "price_in": 1.0,
    "price_out": 5.0,
    "intel": 51,
-   "coding_agent": 48.2,
+   "coding_agent": 48.6,
    "swe": null,
    "mmmu": {
     "value": "76,0",
@@ -269,35 +234,13 @@
    "discount": 0
   },
   {
-   "vendor": "OpenAI",
-   "model": "GPT-6.1 Sol",
-   "hosts": "Bedrock · Azure",
-   "price_in": 2.0,
-   "price_out": 10.0,
-   "intel": 55,
-   "coding_agent": 54.1,
-   "swe": null,
-   "mmmu": {
-    "value": "86,0",
-    "kind": ""
-   },
-   "speed": 74,
-   "budget": "R",
-   "usage": "O",
-   "note": "Tâches longues, 20× le prix de Haiku",
-   "openrouter_ids": [
-    "openai/gpt-6.1-sol"
-   ],
-   "discount": 0
-  },
-  {
    "vendor": "Anthropic",
    "model": "Claude Sonnet 5.5",
    "hosts": "Bedrock · Azure · Vertex",
    "price_in": 2.0,
    "price_out": 10.0,
    "intel": 55,
-   "coding_agent": 59.3,
+   "coding_agent": 56.3,
    "swe": {
     "value": "81,3",
     "kind": "P"
@@ -318,14 +261,14 @@
    "hosts": "Vertex",
    "price_in": 4.0,
    "price_out": 20.0,
-   "intel": 50,
-   "coding_agent": 53.2,
+   "intel": 51,
+   "coding_agent": 45.5,
    "swe": null,
    "mmmu": null,
    "speed": 82,
    "budget": "R",
-   "usage": "O",
-   "note": "Automatisation, n°1 AutomationBench",
+   "usage": "R",
+   "note": "Battu par Neon, moins cher",
    "openrouter_ids": [
     "google/gemini-4-argon"
    ],
@@ -338,7 +281,7 @@
    "price_in": 3.0,
    "price_out": 15.0,
    "intel": null,
-   "coding_agent": 41.4,
+   "coding_agent": null,
    "swe": {
     "value": "93,4",
     "kind": "V"
@@ -350,7 +293,7 @@
    "speed": null,
    "budget": "R",
    "usage": "R",
-   "note": "Cher, en retrait en codage agent",
+   "note": "Cher, plus classé en codage agent",
    "openrouter_ids": [
     "moonshotai/kimi-k3"
    ],
@@ -363,7 +306,7 @@
    "price_in": 4.0,
    "price_out": 20.0,
    "intel": 59,
-   "coding_agent": 61.7,
+   "coding_agent": 58.2,
    "swe": {
     "value": "89,9",
     "kind": "P"
@@ -382,46 +325,141 @@
    "discount": 0
   },
   {
+   "vendor": "Anthropic",
+   "model": "Claude Fable 5.2",
+   "hosts": "Azure · Vertex",
+   "price_in": 8.0,
+   "price_out": 40.0,
+   "intel": 65,
+   "coding_agent": 58.5,
+   "swe": null,
+   "mmmu": null,
+   "speed": null,
+   "budget": "R",
+   "usage": "O",
+   "note": "N°1 intelligence (65), 2× le prix d’Opus",
+   "openrouter_ids": [
+    "anthropic/claude-fable-5.2"
+   ],
+   "discount": 0.0
+  },
+  {
    "vendor": "OpenAI",
-   "model": "GPT-6 Astra",
-   "hosts": "Bedrock · Azure",
-   "price_in": 10.0,
-   "price_out": 50.0,
-   "intel": 57,
-   "coding_agent": 54.7,
+   "model": "GPT-6.3 Astra",
+   "hosts": "Bedrock",
+   "price_in": 8.0,
+   "price_out": 40.0,
+   "intel": 64,
+   "coding_agent": 55.3,
    "swe": null,
    "mmmu": {
-    "value": "86,9",
+    "value": "88",
     "kind": ""
    },
-   "speed": 67,
+   "speed": null,
    "budget": "R",
    "usage": "R",
-   "note": "5× le prix de Sol pour +2 points",
+   "note": "Battu par Fable au même prix",
    "openrouter_ids": [
-    "openai/gpt-6-astra"
+    "openai/gpt-6.3-astra"
    ],
-   "discount": 0
+   "discount": 0.0
+  },
+  {
+   "vendor": "OpenAI",
+   "model": "GPT-6.2 Sol",
+   "hosts": "Bedrock · Azure · Vertex",
+   "price_in": 2.0,
+   "price_out": 10.0,
+   "intel": 57,
+   "coding_agent": 49.8,
+   "swe": null,
+   "mmmu": null,
+   "speed": null,
+   "budget": "R",
+   "usage": "O",
+   "note": "Raisonnement ; codage agent < Sonnet",
+   "openrouter_ids": [
+    "openai/gpt-6.2-sol"
+   ],
+   "discount": 0.0
+  },
+  {
+   "vendor": "Google",
+   "model": "Gemini 4 Neon",
+   "hosts": "Vertex",
+   "price_in": 3.0,
+   "price_out": 15.0,
+   "intel": 62,
+   "coding_agent": 58.6,
+   "swe": null,
+   "mmmu": null,
+   "speed": null,
+   "budget": "R",
+   "usage": "O",
+   "note": "N°1 codage agent, moins cher qu’Opus",
+   "openrouter_ids": [
+    "google/gemini-4-neon"
+   ],
+   "discount": 0.0
+  },
+  {
+   "vendor": "Google",
+   "model": "Gemini 4 Hydrogen",
+   "hosts": "Vertex",
+   "price_in": 1.5,
+   "price_out": 7.5,
+   "intel": 54,
+   "coding_agent": 52.3,
+   "swe": null,
+   "mmmu": null,
+   "speed": null,
+   "budget": "O",
+   "usage": "O",
+   "note": "Mieux que Terra pour 1,5× le prix",
+   "openrouter_ids": [
+    "google/gemini-4-hydrogen"
+   ],
+   "discount": 0.0
+  },
+  {
+   "vendor": "Z.ai",
+   "model": "GLM-5.4",
+   "hosts": "Bedrock · Mistral",
+   "price_in": 1.4,
+   "price_out": 4.4,
+   "intel": 42,
+   "coding_agent": null,
+   "swe": null,
+   "mmmu": null,
+   "speed": null,
+   "budget": "O",
+   "usage": "O",
+   "note": "Open-weights, codage agent non évalué",
+   "openrouter_ids": [
+    "z-ai/glm-5.4"
+   ],
+   "discount": 0.0
   }
  ],
  "recos": [
   {
    "title": "Tous les jours",
    "code": "V",
-   "names": "Haiku 5.5 · DeepSeek V4.1 Flash · Luna",
-   "text": "Haiku 5.5 et Luna coûtent 0,10 / 0,50 $, 20× moins que Sol. À prix égal, Haiku fait mieux (36 contre 28, codage agent 37 contre 31). DeepSeek V4.1 Flash monte à 47 en codage agent, presque autant que GLM-5.3 (48,9) pour 3,5× moins cher. GLM-5.3 Flash pour le très gros volume."
+   "names": "Haiku 5.5 · Mistral Large 4 · DeepSeek V4.1 Flash",
+   "text": "Haiku 5.5 (0,10 / 0,50 $) a la meilleure intelligence des petits prix (37). Mistral Large 4 (0,70 / 2,10 $), 100 % français, mène le codage agent sous 2,50 $ (40,6). DeepSeek V4.1 Flash et GLM-5.3 Flash suivent à 36,8 ; GLM-5.3 Flash pour le très gros volume."
   },
   {
    "title": "Cas précis",
    "code": "O",
-   "names": "Opus 5.5 · Sonnet 5.5 · Sol · Terra",
-   "text": "Opus 5.5 est n°1 en codage agent (61,7) : archi, bugs coriaces, revues. Sonnet et Sol (2 / 10 $) pour les tâches longues, Sonnet en effort medium. Terra (1 / 5 $) est le compromis milieu de gamme, Argon pour l’automatisation, Mistral Large 4 si l’hébergement 100 % français prime."
+   "names": "Gemini 4 Neon · Opus 5.5 · Fable 5.2 · Hydrogen",
+   "text": "Gemini 4 Neon est n°1 en codage agent (58,6) pour 3 / 15 $, moins cher qu’Opus 5.5 (58,2), avec la réserve Vertex ci-dessous. Opus 5.5 pour l’archi, les bugs coriaces et les revues. Fable 5.2 a la meilleure intelligence (65) pour 2× le prix d’Opus. Hydrogen (1,50 / 7,50 $) dépasse Terra. Sonnet 5.5 et Sol 6.2 pour les tâches longues, GLM-5.4 en open-weights."
   },
   {
    "title": "À éviter",
    "code": "R",
-   "names": "Astra · Gemini 3.8 Flash · Kimi K3 · DeepSeek V4 Pro",
-   "text": "Astra coûte 5× Sol pour 2 points de plus. Gemini 3.8 Flash fait moins bien que Haiku pour 7× le prix en sortie. Kimi K3 et DeepSeek V4 Pro sont battus par moins cher. Mistral Medium 3.5 (5 à l’AA Index) est battu par Large 4 ; Devstral 2 est remplacé."
+   "names": "GPT-6.3 Astra · Gemini 4 Argon · Luna · Kimi K3",
+   "text": "GPT-6.3 Astra coûte le prix de Fable 5.2 pour moins bien partout. Gemini 4 Argon est battu par Neon, moins cher. Luna fait moins bien que Haiku au même prix. Kimi K3 et DeepSeek V4 Pro sont battus par moins cher, Mistral Medium 3.5 par Large 4 ; Gemini 3.8 Flash n’est plus classé par AA."
   }
  ],
  "notes": [
@@ -431,7 +469,7 @@
   },
   {
    "title": "Prix",
-   "text": "Catalogue OpenRouter au 12/11/2026, chez le moins cher des cinq hébergeurs, tarif standard. Les endpoints régionaux EU coûtent environ 10 % de plus. Vertex propose aussi un tarif flex à -50 % sur Gemini."
+   "text": "Catalogue OpenRouter au 13/12/2026, chez le moins cher des cinq hébergeurs, tarif standard. Les endpoints régionaux EU coûtent environ 10 % de plus. Vertex propose aussi un tarif flex à -50 % sur Gemini."
   },
   {
    "title": "Google / Gemini",
@@ -439,12 +477,12 @@
   },
   {
    "title": "Lecture des scores",
-   "text": "Intelligence : AA Index, effort max (09/11/2026). Codage avancé : AA Coding Agent Index, couple agent + modèle (06/11/2026). SWE-bench : éditeurs (P = Pro, V = Verified), sauf Kimi K3 (Vals.ai) ; non comparables entre eux. MMMU-Pro : runs AA sans outils."
+   "text": "Intelligence : AA Index, effort max (14/12/2026). Codage avancé : AA Coding Agent Index, couple agent + modèle (13/12/2026). Vitesse : valeurs de novembre, non affichées par AA ce mois-ci (n.d. pour les nouveaux modèles). SWE-bench : éditeurs (P = Pro, V = Verified), sauf Kimi K3 (Vals.ai) ; non comparables entre eux. MMMU-Pro : runs AA sans outils."
   }
  ],
- "sources": "OpenRouter, pages hébergeurs Bedrock, Azure, Vertex, Inceptron et Mistral (09/11/2026) · Artificial Analysis, classement des modèles (09/11/2026) · AA Coding Agent Index via BenchLM (06/11/2026) · MMMU-Pro AA via LLM Learner · SWE-bench : Anthropic, Mistral, Z.ai, DeepSeek, Vals.ai. Prix en USD.",
+ "sources": "OpenRouter, pages hébergeurs Bedrock, Azure, Vertex, Inceptron et Mistral (13/12/2026) · Artificial Analysis, classement des modèles et MMMU-Pro (14/12/2026) · AA Coding Agent Index via BenchLM (13/12/2026) · MMMU-Pro AA via LLM Learner · SWE-bench : Anthropic, Mistral, Z.ai, DeepSeek, Vals.ai. Prix en USD.",
  "prices_checked": "2026-12-14",
- "scores_checked": "2026-11-09",
+ "scores_checked": "2026-12-14",
  "providers": {
   "amazon-bedrock": "Bedrock",
   "azure": "Azure",
