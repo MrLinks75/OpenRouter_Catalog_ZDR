@@ -1,6 +1,6 @@
 {
  "_schema": "Prix en USD/M tokens (catalogue OpenRouter, moins cher des 5 hébergeurs, tarif standard). intel = AA Intelligence Index (effort max). coding_agent = AA Coding Agent Index (meilleur couple agent+modèle). swe.kind: P=SWE-bench Pro, V=Verified. mmmu.kind: ''=AA sans outils, '°'=effort normal. budget (V/O/R) = prix de sortie: V<=2.50, O<=8, R>8, au palier long contexte (long_ctx) si celui-ci démarre à 200k tokens ou moins. long_ctx = {from: seuil en tokens de prompt, price_in, price_out} ou null (champ OpenRouter pricing.overrides). Un modèle à palier bas (≤ 200k) ne peut pas être V en usage si son palier haut le rend plus cher que les alternatives : les sessions d'agent de code dépassent vite 100k tokens. usage (V/O/R) = jugement scores/prix. null = n.d. openrouter_ids = slugs OpenRouter (le premier qui répond est utilisé). hosts/price_in/price_out/discount/budget sont mis à jour chaque jour par scripts/refresh_prices.py ; le reste par la tâche hebdomadaire.",
- "date_label": "14 décembre 2026",
+ "date_label": "16 décembre 2026",
  "models": [
   {
    "vendor": "Anthropic",
@@ -300,6 +300,29 @@
    "long_ctx": null
   },
   {
+   "vendor": "Google",
+   "model": "Gemini 4 Carbon",
+   "hosts": "Vertex",
+   "price_in": 4.0,
+   "price_out": 20.0,
+   "intel": 60,
+   "coding_agent": 55.5,
+   "swe": null,
+   "mmmu": {
+    "value": "89,2",
+    "kind": "°"
+   },
+   "speed": null,
+   "budget": "R",
+   "usage": "R",
+   "note": "Battu par Neon, moins cher",
+   "openrouter_ids": [
+    "google/gemini-4-carbon"
+   ],
+   "discount": 0.0,
+   "long_ctx": null
+  },
+  {
    "vendor": "Moonshot",
    "model": "Kimi K3",
    "hosts": "Bedrock",
@@ -499,8 +522,8 @@
   {
    "title": "À éviter",
    "code": "R",
-   "names": "GPT-6.3 Astra · Gemini 4 Argon · Luna · Kimi K3",
-   "text": "GPT-6.3 Astra coûte le prix de Fable 5.2 pour moins bien partout. Gemini 4 Argon est battu par Neon, moins cher. Luna fait moins bien que Haiku au même prix. Kimi K3 et DeepSeek V4 Pro sont battus par moins cher, Mistral Medium 3.5 par Large 4 ; Gemini 3.8 Flash n’est plus classé par AA."
+   "names": "GPT-6.3 Astra · Gemini 4 Carbon · Argon · Luna",
+   "text": "GPT-6.3 Astra coûte le prix de Fable 5.2 pour moins bien partout. Gemini 4 Carbon (60 / 55,5) et Argon coûtent 4 / 20 $ et sont battus par Neon, moins cher. Luna fait moins bien que Haiku au même prix. Kimi K3 et DeepSeek V4 Pro sont battus par moins cher, Mistral Medium 3.5 par Large 4 ; Gemini 3.8 Flash n’est plus classé par AA."
   }
  ],
  "notes": [
@@ -518,16 +541,16 @@
   },
   {
    "title": "Lecture des scores",
-   "text": "Intelligence : AA Index, effort max (14/12/2026). Codage avancé : AA Coding Agent Index, couple agent + modèle (13/12/2026). Vitesse : valeurs de novembre, non affichées par AA ce mois-ci (n.d. pour les nouveaux modèles). SWE-bench : éditeurs (P = Pro, V = Verified), sauf Kimi K3 (Vals.ai) ; non comparables entre eux. MMMU-Pro : runs AA sans outils."
+   "text": "Intelligence : AA Index, effort max (16/12/2026). Codage avancé : AA Coding Agent Index, couple agent + modèle (16/12/2026). Vitesse : valeurs de novembre, non affichées par AA ce mois-ci (n.d. pour les nouveaux modèles). DeepSeek V4.1 Flash : scores de la version 1017 ; la 1214 (41 / 49,0) n’est servie par aucun des cinq hébergeurs. SWE-bench : éditeurs (P = Pro, V = Verified), sauf Kimi K3 (Vals.ai) ; non comparables entre eux. MMMU-Pro : runs AA sans outils (° = effort normal)."
   },
   {
    "title": "Paliers de contexte",
    "text": "Certains modèles changent de tarif selon la taille du prompt. Haiku 5.5 coûte 5× plus cher dès 100 000 tokens de contexte (0,50 / 2,50 $), seuil vite dépassé par un agent de code qui renvoie le dépôt à chaque tour. Le palier est affiché sous le prix et compte dans la couleur Budget s'il démarre sous 200k tokens."
   }
  ],
- "sources": "OpenRouter, pages hébergeurs Bedrock, Azure, Vertex, Inceptron et Mistral (13/12/2026) · Artificial Analysis, classement des modèles et MMMU-Pro (14/12/2026) · AA Coding Agent Index via BenchLM (13/12/2026) · MMMU-Pro AA via LLM Learner · SWE-bench : Anthropic, Mistral, Z.ai, DeepSeek, Vals.ai. Prix en USD.",
+ "sources": "OpenRouter, pages hébergeurs Bedrock, Azure, Vertex, Inceptron et Mistral (13/12/2026) · Artificial Analysis, classement des modèles et MMMU-Pro (16/12/2026) · AA Coding Agent Index via BenchLM (16/12/2026) · MMMU-Pro AA via LLM Learner · SWE-bench : Anthropic, Mistral, Z.ai, DeepSeek, Vals.ai. Prix en USD.",
  "prices_checked": "2026-12-16",
- "scores_checked": "2026-12-14",
+ "scores_checked": "2026-12-16",
  "providers": {
   "amazon-bedrock": "Bedrock",
   "azure": "Azure",
