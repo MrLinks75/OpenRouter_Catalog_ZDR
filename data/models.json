@@ -397,7 +397,7 @@
   {
    "vendor": "OpenAI",
    "model": "GPT-6.3 Astra",
-   "hosts": "Bedrock",
+   "hosts": "Bedrock · Azure · Vertex",
    "price_in": 8.0,
    "price_out": 40.0,
    "intel": 64,
@@ -549,7 +549,7 @@
   }
  ],
  "sources": "OpenRouter, pages hébergeurs Bedrock, Azure, Vertex, Inceptron et Mistral (13/12/2026) · Artificial Analysis, classement des modèles et MMMU-Pro (16/12/2026) · AA Coding Agent Index via BenchLM (16/12/2026) · MMMU-Pro AA via LLM Learner · SWE-bench : Anthropic, Mistral, Z.ai, DeepSeek, Vals.ai. Prix en USD.",
- "prices_checked": "2026-12-16",
+ "prices_checked": "2026-12-17",
  "scores_checked": "2026-12-16",
  "providers": {
   "amazon-bedrock": "Bedrock",
