@@ -1,5 +1,35 @@
 [
  {
+  "id": "mistralai/mistral-5-flash",
+  "name": "Mistral: Mistral 5 Flash",
+  "created": "2026-12-17",
+  "hosts": "Mistral",
+  "price_in": 0.084,
+  "price_out": 0.24,
+  "discount": 0.5,
+  "long_ctx": null
+ },
+ {
+  "id": "mistralai/mistral-5-nano",
+  "name": "Mistral: Mistral 5 Nano",
+  "created": "2026-12-17",
+  "hosts": "Mistral",
+  "price_in": 0.042,
+  "price_out": 0.12,
+  "discount": 0.5,
+  "long_ctx": null
+ },
+ {
+  "id": "deepseek/deepseek-v4.1-flash-1214",
+  "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+  "created": "2026-12-14",
+  "hosts": "Inceptron",
+  "price_in": 0.15,
+  "price_out": 0.6,
+  "discount": 0.0,
+  "long_ctx": null
+ },
+ {
   "id": "google/gemini-nano-banana-3",
   "name": "Google: Nano Banana 3",
   "created": "2026-12-08",

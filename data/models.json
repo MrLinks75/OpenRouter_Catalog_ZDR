@@ -57,8 +57,8 @@
    "vendor": "Z.ai",
    "model": "GLM-5.3 Flash",
    "hosts": "Inceptron · Mistral",
-   "price_in": 0.13,
-   "price_out": 0.5,
+   "price_in": 0.12,
+   "price_out": 0.4,
    "intel": 28,
    "coding_agent": 36.8,
    "swe": {
@@ -549,7 +549,7 @@
   }
  ],
  "sources": "OpenRouter, pages hébergeurs Bedrock, Azure, Vertex, Inceptron et Mistral (13/12/2026) · Artificial Analysis, classement des modèles et MMMU-Pro (16/12/2026) · AA Coding Agent Index via BenchLM (16/12/2026) · MMMU-Pro AA via LLM Learner · SWE-bench : Anthropic, Mistral, Z.ai, DeepSeek, Vals.ai. Prix en USD.",
- "prices_checked": "2026-12-17",
+ "prices_checked": "2026-12-18",
  "scores_checked": "2026-12-16",
  "providers": {
   "amazon-bedrock": "Bedrock",
