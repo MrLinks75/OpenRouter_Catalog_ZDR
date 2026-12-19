@@ -1,5 +1,15 @@
 [
  {
+  "id": "google/gemini-helium",
+  "name": "Google: Gemini Helium",
+  "created": "2026-12-18",
+  "hosts": "Vertex",
+  "price_in": 1.5,
+  "price_out": 7.5,
+  "discount": 0.0,
+  "long_ctx": null
+ },
+ {
   "id": "mistralai/mistral-5-flash",
   "name": "Mistral: Mistral 5 Flash",
   "created": "2026-12-17",
@@ -25,7 +35,7 @@
   "created": "2026-12-14",
   "hosts": "Inceptron",
   "price_in": 0.15,
-  "price_out": 0.6,
+  "price_out": 0.5,
   "discount": 0.0,
   "long_ctx": null
  },
